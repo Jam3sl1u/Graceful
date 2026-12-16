@@ -194,6 +194,8 @@
 }
 
 .tileAccent {
+  grid-column: 1 / -1;
+  min-height: 0;
   background:
     radial-gradient(200px 200px at 100% 100%, rgba(255, 213, 74, 0.35), transparent 70%),
     linear-gradient(160deg, rgba(91, 134, 255, 0.35), rgba(61, 99, 242, 0.1));
@@ -421,7 +423,8 @@
   }
 
   .tileWide,
-  .tileTall {
+  .tileTall,
+  .tileAccent {
     grid-column: auto;
     grid-row: auto;
   }

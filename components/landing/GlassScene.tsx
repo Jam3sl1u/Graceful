@@ -43,11 +43,11 @@ function Halo({ reduced }: { reduced: boolean }) {
           roughness={0.05}
           transmission={1}
           ior={1.35}
-          chromaticAberration={0.12}
+          chromaticAberration={0.04}
           anisotropy={0.2}
           distortion={0.25}
           distortionScale={0.4}
-          temporalDistortion={0.08}
+          temporalDistortion={0}
           color="#c9d8ff"
           background={NIGHT}
         />
