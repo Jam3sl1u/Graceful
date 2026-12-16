@@ -48,6 +48,18 @@
   min-width: 0;
 }
 
+/* each screen eases in on navigation (reduced motion: globals.css zeroes it) */
+.content > * {
+  animation: enter 0.5s var(--ease) both;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
 /* ---- Floating dock (all sizes) -------------------------------------------- */
 
 .dockWrap {

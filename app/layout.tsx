@@ -47,13 +47,23 @@ export const viewport: Viewport = {
 // parent forces dynamic.
 export const dynamic = "force-dynamic";
 
+// Clerk's sign-in / sign-up widgets in Chorus colours and type. Clerk derives
+// its own shades from these, so they are concrete values, not CSS variables.
+const clerkAppearance = {
+  variables: {
+    colorPrimary: "#3366ff",
+    borderRadius: "14px",
+    fontFamily: "var(--font-geist), -apple-system, BlinkMacSystemFont, sans-serif",
+  },
+};
+
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   // The theme is applied on the server from a cookie, so the first paint is
   // already right (no flash, and no inline script needed under the CSP).
   const theme = themeAttribute(parseThemePref((await cookies()).get(THEME_COOKIE)?.value));
 
   return (
-    <ClerkProvider>
+    <ClerkProvider appearance={clerkAppearance}>
       <html lang="en" data-theme={theme} className={`${geist.variable} ${outfit.variable}`}>
         <body>{children}</body>
       </html>
