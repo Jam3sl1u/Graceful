@@ -1,0 +1,525 @@
+.page {
+  overflow-x: clip;
+}
+
+/* ---- Hero ----------------------------------------------------------- */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  padding: 7.5rem 1.5rem 6rem;
+  background:
+    radial-gradient(900px 500px at 85% 10%, rgba(255, 207, 51, 0.28), transparent 65%),
+    radial-gradient(1000px 600px at 0% 0%, rgba(61, 107, 255, 0.16), transparent 65%),
+    linear-gradient(180deg, #fff 0%, var(--bg) 100%);
+}
+
+.heroCanvas {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 70%;
+  z-index: -1;
+  mask-image: linear-gradient(to bottom, transparent, #000 35%, #000 85%, transparent);
+}
+
+.heroCanvas canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.heroInner {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 3.5rem;
+  align-items: center;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0 0 1.25rem;
+  padding: 0.35rem 0.85rem 0.35rem 0.6rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  color: var(--fg);
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+
+.eyebrowDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.heroTitle {
+  margin: 0;
+  font-size: clamp(2.6rem, 1.6rem + 3.6vw, 4.3rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+}
+
+.highlight {
+  background: linear-gradient(transparent 70%, var(--yellow-300) 70%, var(--yellow-300) 90%, transparent 90%);
+  color: var(--blue-700);
+}
+
+.heroLead {
+  max-width: 34rem;
+  margin: 1.5rem 0 2rem;
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.ctaPrimary,
+.ctaGhost,
+.ctaDark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 52px;
+  padding: 0 1.5rem;
+  border-radius: 14px;
+  font-weight: 700;
+  font-size: 1rem;
+  transition:
+    transform 0.18s var(--ease),
+    box-shadow 0.18s var(--ease),
+    background 0.18s var(--ease);
+}
+
+.ctaPrimary {
+  background: var(--primary);
+  color: #fff;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.25) inset,
+    0 14px 30px -12px rgba(36, 83, 240, 0.8);
+}
+
+.ctaPrimary:hover {
+  transform: translateY(-2px);
+  background: var(--primary-hover);
+}
+
+.ctaGhost {
+  background: #fff;
+  color: var(--fg);
+  border: 1px solid var(--border-strong);
+}
+
+.ctaGhost:hover {
+  border-color: var(--blue-400);
+}
+
+.heroNote {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 1.25rem 0 0;
+  font-size: 0.875rem;
+  color: var(--fg-subtle);
+}
+
+/* ---- Product mock --------------------------------------------------- */
+
+.mock {
+  position: relative;
+  padding: 1.4rem;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 40px 80px -30px rgba(13, 22, 49, 0.35),
+    0 0 0 1px var(--border);
+  transform: perspective(1400px) rotateY(-8deg) rotateX(4deg);
+  animation: float 7s ease-in-out infinite;
+}
+
+.mockHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.mockKicker {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.mockTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--fg);
+}
+
+.mockPill {
+  padding: 0.25rem 0.7rem;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--accent-fg);
+  font-size: 0.75rem;
+  font-weight: 750;
+}
+
+.mockRoster {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.mockRoster li {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.55rem 0.65rem;
+  border-radius: 12px;
+  background: var(--bg);
+}
+
+.mockAvatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--primary-soft);
+  color: var(--primary-soft-fg);
+  font-weight: 750;
+  font-size: 0.75rem;
+}
+
+.mockRoster li:nth-child(2n) .mockAvatar {
+  background: var(--accent-soft);
+  color: var(--accent-fg);
+}
+
+.mockName {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  font-weight: 650;
+  font-size: 0.88rem;
+  color: var(--fg);
+}
+
+.mockName small {
+  font-weight: 500;
+  font-size: 0.75rem;
+  color: var(--fg-subtle);
+}
+
+.mockStatus {
+  padding: 0.15rem 0.55rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.ok {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.wait {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+
+.bad {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.mockSetlist {
+  margin-top: 1rem;
+  padding: 0.9rem 1rem;
+  border-radius: 14px;
+  background: var(--fg);
+  color: #fff;
+}
+
+.mockSetlist > span {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--yellow-300);
+}
+
+.mockSetlist ol {
+  margin: 0.4rem 0 0;
+  padding-left: 1.2rem;
+  font-size: 0.88rem;
+  line-height: 1.9;
+}
+
+.mockSetlist b {
+  float: right;
+  color: var(--yellow-300);
+}
+
+.mockToast {
+  position: absolute;
+  left: -1.75rem;
+  top: -1.4rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: var(--shadow-lg);
+  font-size: 0.82rem;
+  font-weight: 650;
+  color: var(--fg);
+  animation: float 7s ease-in-out -3.5s infinite;
+}
+
+.mockToast svg {
+  color: var(--yellow-500);
+}
+
+@keyframes float {
+  50% {
+    translate: 0 -10px;
+  }
+}
+
+/* ---- Sections -------------------------------------------------------- */
+
+.section {
+  max-width: calc(1180px + 3rem);
+  margin: 0 auto;
+  padding: 6rem 1.5rem 2rem;
+}
+
+.sectionKicker {
+  margin: 0 0 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+.sectionTitle {
+  max-width: 36rem;
+  margin: 0 0 2.5rem;
+  font-size: clamp(1.9rem, 1.3rem + 2vw, 2.8rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+
+.featureGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.feature {
+  padding: 1.6rem;
+  border-radius: var(--radius-lg);
+  background: var(--bg-elev);
+  border: var(--card-border);
+  box-shadow: var(--shadow);
+  transition:
+    transform 0.2s var(--ease),
+    box-shadow 0.2s var(--ease);
+}
+
+.feature:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.featureIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 1.1rem;
+  border-radius: 14px;
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.feature:nth-child(3n + 2) .featureIcon {
+  background: var(--accent-soft);
+  color: var(--yellow-700);
+}
+
+.feature h3 {
+  font-size: 1.08rem;
+}
+
+.feature p {
+  margin: 0;
+}
+
+.stepList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  counter-reset: none;
+}
+
+.stepList li {
+  position: relative;
+  padding: 1.75rem 1.6rem;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(160deg, var(--blue-600), var(--blue-900));
+  color: #fff;
+  overflow: hidden;
+}
+
+.stepList li:nth-child(2) {
+  background: linear-gradient(160deg, var(--blue-500), var(--blue-700));
+}
+
+.stepList li:nth-child(3) {
+  background: linear-gradient(160deg, var(--yellow-400), var(--yellow-500));
+  color: var(--accent-fg);
+}
+
+.stepList h3 {
+  color: inherit;
+  font-size: 1.2rem;
+}
+
+.stepList p {
+  margin: 0;
+  color: inherit;
+  opacity: 0.85;
+}
+
+.stepNum {
+  display: block;
+  margin-bottom: 2.5rem;
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  opacity: 0.35;
+}
+
+/* ---- CTA + footer ----------------------------------------------------- */
+
+.cta {
+  max-width: 1180px;
+  margin: 5rem auto 0;
+  padding: 4rem 1.5rem;
+  text-align: center;
+  border-radius: 32px;
+  background:
+    radial-gradient(600px 300px at 50% 120%, rgba(255, 255, 255, 0.55), transparent 70%),
+    var(--accent);
+}
+
+.cta h2 {
+  font-size: clamp(2rem, 1.4rem + 2.4vw, 3.2rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.cta p {
+  margin: 0 0 1.75rem;
+  color: var(--accent-fg);
+  font-size: 1.05rem;
+}
+
+.ctaDark {
+  background: var(--fg);
+  color: #fff;
+}
+
+.ctaDark:hover {
+  transform: translateY(-2px);
+}
+
+.footer {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 3rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--fg-subtle);
+}
+
+@media (max-width: 960px) {
+  .heroInner {
+    grid-template-columns: 1fr;
+  }
+
+  .mock {
+    transform: none;
+    max-width: 460px;
+  }
+
+  .mockToast {
+    left: auto;
+    top: auto;
+    right: -0.5rem;
+    bottom: -1.25rem;
+  }
+
+  .featureGrid,
+  .stepList {
+    grid-template-columns: 1fr;
+  }
+
+  .cta {
+    margin: 4rem 1rem 0;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 960px) {
+  .featureGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding: 6rem 1.25rem 4rem;
+  }
+
+  .section {
+    padding-top: 4rem;
+  }
+}

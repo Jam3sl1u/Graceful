@@ -1,11 +1,83 @@
 .header {
+  position: fixed;
+  z-index: 40;
+  top: 0.9rem;
+  left: 0;
+  right: 0;
+  padding: 0 1rem;
+  pointer-events: none;
+}
+
+.inner {
+  pointer-events: auto;
+  max-width: 1180px;
+  margin: 0 auto;
   display: flex;
   align-items: center;
-  padding: 1rem 1.5rem;
-  border-bottom: 1px solid var(--color-border);
+  gap: 1.5rem;
+  padding: 0.55rem 0.6rem 0.55rem 1rem;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: saturate(170%) blur(18px);
+  border: 1px solid rgba(227, 232, 244, 0.9);
+  box-shadow: var(--shadow);
 }
 
 .logo {
-  font-weight: 600;
-  font-size: 1.125rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: -0.03em;
+}
+
+.links {
+  display: flex;
+  gap: 1.5rem;
+  font-size: 0.9rem;
+  font-weight: 550;
+  color: var(--fg-muted);
+}
+
+.links a:hover {
+  color: var(--fg);
+}
+
+.actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.signIn,
+.getStarted {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 0 1rem;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.signIn:hover {
+  background: var(--bg-sunken);
+}
+
+.getStarted {
+  background: var(--fg);
+  color: #fff;
+}
+
+.getStarted:hover {
+  background: var(--blue-700);
+}
+
+@media (max-width: 640px) {
+  .links {
+    display: none;
+  }
 }
