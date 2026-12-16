@@ -1,8 +1,8 @@
 /** @jest-environment jsdom */
 // Tests for components/layout/CommandPalette.tsx (Chorus makeover): opens on
-// Ctrl/⌘+K and "/", lists pages, loads recent service weeks on first open
-// (however it was opened), navigates on select, and degrades to pages-only
-// when GET /api/service-weeks fails. fetch mocking mirrors
+// Ctrl/⌘+K and "/", lists pages, loads recent service weeks and open
+// conflicts on first open (however it was opened), navigates on select,
+// switches theme, and degrades to pages-only when the lists are forbidden. fetch mocking mirrors
 // tests/unit/app/notification-bell.test.tsx.
 
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
@@ -25,7 +25,21 @@ const WEEKS = [
   { id: "wk-2", serviceDate: "2026-12-13", title: "Advent III", isCancelled: false },
 ];
 
+const CONFLICTS = [
+  { id: "c-9", memberName: "Samuel Reyes", serviceDate: "2026-12-20", serviceWeekTitle: "Christmas Sunday" },
+];
+
 let fetchMock: jest.Mock;
+
+function mockLists(weeksStatus = 200, conflictsStatus = 200) {
+  fetchMock.mockImplementation((url: string) =>
+    Promise.resolve(
+      url === "/api/conflicts"
+        ? jsonResponse(conflictsStatus, { data: { conflicts: CONFLICTS } })
+        : jsonResponse(weeksStatus, { data: { serviceWeeks: WEEKS } }),
+    ),
+  );
+}
 
 beforeAll(() => {
   // cmdk relies on these browser APIs, which jsdom lacks.
@@ -39,8 +53,10 @@ beforeAll(() => {
 
 beforeEach(() => {
   push.mockReset();
-  fetchMock = jest.fn().mockResolvedValue(jsonResponse(200, { data: { serviceWeeks: WEEKS } }));
+  fetchMock = jest.fn();
+  mockLists();
   global.fetch = fetchMock as unknown as typeof fetch;
+  delete document.documentElement.dataset.theme;
 });
 
 afterEach(() => {
@@ -63,8 +79,9 @@ describe("CommandPalette", () => {
 
     expect(await screen.findByPlaceholderText(/search pages/i)).toBeInTheDocument();
     expect(screen.getByText("Dashboard")).toBeInTheDocument();
-    expect(await screen.findByText("Christmas Sunday")).toBeInTheDocument();
+    expect(await screen.findByText("Advent III")).toBeInTheDocument();
     expect(fetchMock).toHaveBeenCalledWith("/api/service-weeks");
+    expect(fetchMock).toHaveBeenCalledWith("/api/conflicts");
   });
 
   it("opens with '/' when not typing in a field, and with the trigger button", async () => {
@@ -86,7 +103,8 @@ describe("CommandPalette", () => {
     act(() => {
       fireEvent.keyDown(window, { key: "k", metaKey: true });
     });
-    fireEvent.click(await screen.findByText("Christmas Sunday"));
+    const week = await screen.findByText("Christmas Sunday", { selector: "span" });
+    fireEvent.click(week);
     expect(push).toHaveBeenCalledWith("/week/wk-1");
   });
 
@@ -99,14 +117,37 @@ describe("CommandPalette", () => {
     expect(push).toHaveBeenCalledWith("/conflicts");
   });
 
-  it("shows pages only when the weeks list is forbidden", async () => {
-    fetchMock.mockResolvedValue(jsonResponse(403, { error: "Forbidden" }));
+  it("lists open conflicts and opens the resolution screen", async () => {
+    render(<CommandPalette />);
+    act(() => {
+      fireEvent.keyDown(window, { key: "k", ctrlKey: true });
+    });
+    expect(await screen.findByText("Open conflicts")).toBeInTheDocument();
+    fireEvent.click(screen.getByText("Samuel Reyes"));
+    expect(push).toHaveBeenCalledWith("/conflicts/c-9");
+  });
+
+  it("switches theme from the Appearance group", async () => {
+    render(<CommandPalette />);
+    act(() => {
+      fireEvent.keyDown(window, { key: "k", ctrlKey: true });
+    });
+    await act(async () => {
+      fireEvent.click(await screen.findByText("Dark theme"));
+    });
+    expect(document.documentElement.dataset.theme).toBe("dark");
+    expect(push).not.toHaveBeenCalled();
+  });
+
+  it("shows pages only when both lists are forbidden", async () => {
+    mockLists(403, 403);
     render(<CommandPalette />);
     act(() => {
       fireEvent.keyDown(window, { key: "k", ctrlKey: true });
     });
     expect(await screen.findByText("Dashboard")).toBeInTheDocument();
-    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
     expect(screen.queryByText("Service weeks")).not.toBeInTheDocument();
+    expect(screen.queryByText("Open conflicts")).not.toBeInTheDocument();
   });
 });

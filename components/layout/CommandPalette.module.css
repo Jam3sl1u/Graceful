@@ -137,6 +137,21 @@
   color: var(--yellow-700);
 }
 
+.itemIconAlert {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.current {
+  margin-left: auto;
+  padding: 0.1rem 0.55rem;
+  border-radius: var(--radius-pill);
+  background: var(--bg-sunken);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--fg-muted);
+}
+
 .weekTitle {
   flex: 1;
 }
