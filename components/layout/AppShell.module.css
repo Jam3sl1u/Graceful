@@ -1,26 +1,150 @@
 .shell {
-  display: flex;
   min-height: 100vh;
+  min-height: 100dvh;
 }
+
+/* ---- Masthead --------------------------------------------------------- */
 
 .sidebar {
-  width: 220px;
-  border-right: 1px solid var(--color-border);
-  padding: 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(253, 252, 248, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 3px double var(--fg);
 }
 
-.sidebarHeader {
-  font-weight: 600;
+.mastTop {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 2.5rem 0.6rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.brandName {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.sidebarFooter {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--fg-muted);
 }
 
 .nav {
-  margin-top: 1.5rem;
+  max-width: var(--page-max);
+  margin: 0 auto;
   display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0 2.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.navGroup {
+  display: none;
+}
+
+.navItem,
+.navBell > a {
+  position: relative;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center !important;
+  gap: 0.45rem;
+  width: auto !important;
+  height: 46px !important;
+  padding: 0 0.85rem;
+  color: var(--fg-muted) !important;
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: color 0.15s var(--ease);
+}
+
+.navItem svg,
+.navBell svg {
+  width: 16px;
+  height: 16px;
+}
+
+.navItem:hover,
+.navBell > a:hover {
+  color: var(--fg) !important;
+}
+
+.navItemActive,
+.navItemActive > a {
+  color: var(--fg) !important;
+}
+
+/* the highlighter stroke under the current section */
+.navItem.navItemActive::after,
+.navBell.navItemActive > a::after {
+  content: "";
+  position: absolute;
+  left: 0.6rem;
+  right: 0.6rem;
+  bottom: 9px;
+  height: 9px;
+  z-index: -1;
+  background: var(--yellow-300);
+  transform: skewX(-12deg);
+}
+
+.navBell {
+  margin-left: auto;
+  order: 10;
+}
+
+.navLabel {
+  flex: none;
 }
 
 .content {
-  flex: 1;
-  padding: 1.5rem;
+  min-width: 0;
+}
+
+@media (max-width: 760px) {
+  .mastTop {
+    padding: 0.75rem 1rem 0.5rem;
+  }
+
+  .brandName {
+    font-size: 1.6rem;
+  }
+
+  .sidebarFooter {
+    display: none;
+  }
+
+  .nav {
+    padding: 0 0.5rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .navBell {
+    margin-left: 0;
+    order: 0;
+  }
 }
