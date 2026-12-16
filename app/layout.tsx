@@ -1,12 +1,18 @@
 import type { Metadata, Viewport } from "next";
 import { ClerkProvider } from "@clerk/nextjs";
+import { Manrope, Sora } from "next/font/google";
 import "./globals.css";
+
+// Self-hosted by next/font at build time — no runtime request to Google, so
+// the CSP's `font-src 'self'` is unaffected.
+const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
+const sora = Sora({ subsets: ["latin"], variable: "--font-sora", display: "swap" });
 
 export const metadata: Metadata = {
   title: "Graceful",
   description: "Scheduling, setlist, and music coordination for worship teams.",
   applicationName: "Graceful",
-  appleWebApp: { capable: true, title: "Graceful", statusBarStyle: "default" },
+  appleWebApp: { capable: true, title: "Graceful", statusBarStyle: "black-translucent" },
   icons: {
     icon: [{ url: "/icons/icon.svg", type: "image/svg+xml" }],
     // Explicit metadata.icons suppresses Next's automatic file-convention
@@ -19,7 +25,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#4f46e5",
+  themeColor: "#050a1c",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -39,7 +45,7 @@ export const dynamic = "force-dynamic";
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <ClerkProvider>
-      <html lang="en">
+      <html lang="en" className={`${manrope.variable} ${sora.variable}`}>
         <body>{children}</body>
       </html>
     </ClerkProvider>

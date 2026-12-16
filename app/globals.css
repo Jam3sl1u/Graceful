@@ -1,24 +1,263 @@
+/* ==========================================================================
+   Graceful — "Nocturne" design system
+   Midnight navy, frosted glass, aurora light and a warm yellow glow.
+   Palette names match the other makeovers so screen modules re-theme here.
+   ========================================================================== */
+
 :root {
-  --color-bg: #ffffff;
-  --color-fg: #1a1a1a;
-  --color-border: #e2e2e2;
-  --color-accent: #4f46e5;
+  color-scheme: dark;
+
+  /* Brand (luminous scale for dark backgrounds) */
+  --blue-50: rgba(110, 150, 255, 0.12);
+  --blue-100: rgba(110, 150, 255, 0.22);
+  --blue-200: rgba(130, 165, 255, 0.4);
+  --blue-400: #8fb0ff;
+  --blue-500: #6f96ff;
+  --blue-600: #4f7dff;
+  --blue-700: #a9c1ff;
+  --blue-900: #0a1236;
+  --yellow-50: rgba(255, 213, 74, 0.08);
+  --yellow-100: rgba(255, 213, 74, 0.16);
+  --yellow-300: #ffe27a;
+  --yellow-400: #ffd54a;
+  --yellow-500: #f5c21b;
+  --yellow-700: #ffe27a;
+
+  /* Semantic */
+  --bg: #050a1c;
+  --bg-elev: rgba(255, 255, 255, 0.055);
+  --bg-solid: #0d1533;
+  --bg-sunken: rgba(255, 255, 255, 0.04);
+  --fg: #eef2ff;
+  --fg-muted: #a9b3d9;
+  --fg-subtle: #6f7aa3;
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.16);
+
+  --primary: #5b86ff;
+  --primary-hover: #7a9dff;
+  --primary-fg: #ffffff;
+  --primary-soft: rgba(91, 134, 255, 0.16);
+  --primary-soft-fg: #b4c8ff;
+  --accent: #ffd54a;
+  --accent-fg: #251a00;
+  --accent-soft: rgba(255, 213, 74, 0.14);
+
+  --success: #5fe3a8;
+  --success-soft: rgba(95, 227, 168, 0.13);
+  --warning: #ffd54a;
+  --warning-soft: rgba(255, 213, 74, 0.14);
+  --danger: #ff7a8a;
+  --danger-soft: rgba(255, 122, 138, 0.14);
+  --neutral-soft: rgba(255, 255, 255, 0.07);
+  --neutral-fg: #b7c0e3;
+
+  /* Shape & depth: glass */
+  --radius-sm: 10px;
+  --radius: 16px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+  --card-border: 1px solid var(--border);
+  --glass-blur: blur(22px) saturate(150%);
+  --shadow-sm: 0 1px 0 rgba(255, 255, 255, 0.06) inset;
+  --shadow:
+    0 1px 0 rgba(255, 255, 255, 0.07) inset,
+    0 20px 40px -24px rgba(0, 0, 0, 0.7);
+  --shadow-lg:
+    0 1px 0 rgba(255, 255, 255, 0.08) inset,
+    0 40px 80px -30px rgba(0, 0, 0, 0.85);
+  --ring: 0 0 0 3px rgba(111, 150, 255, 0.4);
+  --glow-yellow: 0 0 24px rgba(255, 213, 74, 0.45);
+  --glow-blue: 0 0 28px rgba(91, 134, 255, 0.45);
+
+  /* Type */
+  --font-sans: var(--font-manrope), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: var(--font-sora), var(--font-sans);
+  --display-weight: 650;
+  --display-tracking: -0.03em;
+
+  /* Motion & layout */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --page-max: 1180px;
+  --sidebar-w: 92px;
+
+  /* Legacy names */
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-border: var(--border);
+  --color-accent: var(--primary);
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
 }
 
 html,
 body {
   padding: 0;
   margin: 0;
-  background: var(--color-bg);
-  color: var(--color-fg);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* The aurora: fixed, so every page sits under the same night sky. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60vw 45vh at 12% -5%, rgba(79, 125, 255, 0.32), transparent 70%),
+    radial-gradient(45vw 40vh at 95% 5%, rgba(255, 213, 74, 0.16), transparent 70%),
+    radial-gradient(55vw 50vh at 70% 110%, rgba(56, 92, 255, 0.22), transparent 70%),
+    var(--bg);
 }
 
 a {
   color: inherit;
   text-decoration: none;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: var(--display-tracking);
+  color: var(--fg);
+  margin: 0 0 0.5rem;
+  line-height: 1.15;
+}
+
+h1 {
+  font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.2rem);
+  font-weight: var(--display-weight);
+}
+
+h2 {
+  font-size: 1.02rem;
+  font-weight: 600;
+}
+
+h3 {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+p {
+  margin: 0 0 0.75rem;
+  color: var(--fg-muted);
+}
+
+/* ---- Form controls ---------------------------------------------------- */
+
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+  font: inherit;
+  font-size: 0.925rem;
+  color: var(--fg);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 0.8rem;
+  min-height: 44px;
+  transition:
+    border-color 0.15s var(--ease),
+    box-shadow 0.15s var(--ease),
+    background 0.15s var(--ease);
+}
+
+select option {
+  background: var(--bg-solid);
+  color: var(--fg);
+}
+
+textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--fg-subtle);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--blue-500);
+  box-shadow: var(--ring);
+}
+
+input:disabled,
+select:disabled,
+textarea:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--fg-muted);
+}
+
+main button:not([class]) {
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--fg);
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  padding: 0.45rem 1rem;
+  min-height: 36px;
+  cursor: pointer;
+  backdrop-filter: var(--glass-blur);
+  transition:
+    background 0.15s var(--ease),
+    border-color 0.15s var(--ease);
+}
+
+main button:not([class]):hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: var(--blue-200);
+}
+
+main button:not([class]):disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 2px solid var(--yellow-400);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
