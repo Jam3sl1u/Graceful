@@ -1,14 +1,17 @@
 .container {
-  max-width: 1200px;
+  max-width: var(--page-max);
   margin: 0 auto;
-  padding: 2rem 1.5rem;
+  padding: 2.25rem 2.5rem 4rem;
 }
+
+/* ---- Header -------------------------------------------------------- */
 
 .header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 1.5rem;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
 }
 
 .nav {
@@ -17,117 +20,220 @@
   gap: 1rem;
 }
 
+.nav > a,
+.navDisabled {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elev);
+  color: var(--fg);
+  font-size: 1.05rem;
+  box-shadow: var(--shadow-sm);
+  transition:
+    border-color 0.15s var(--ease),
+    color 0.15s var(--ease),
+    transform 0.15s var(--ease);
+}
+
+.nav > a:hover {
+  border-color: var(--blue-400);
+  color: var(--primary);
+  transform: translateY(-1px);
+}
+
+.navDisabled {
+  opacity: 0.35;
+  box-shadow: none;
+}
+
 .headerTitle h1 {
   margin: 0;
 }
 
 .date {
-  margin: 0.25rem 0 0;
-  color: var(--color-fg);
+  margin: 0.2rem 0 0;
+  font-weight: 550;
+  color: var(--primary-soft-fg);
 }
 
-.navDisabled {
-  opacity: 0.3;
-}
+/* ---- Layout -------------------------------------------------------- */
 
 .layout {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
   gap: 1.5rem;
-  align-items: flex-start;
+  align-items: start;
 }
 
 .main {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
 }
 
 .card {
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
-  padding: 1.5rem;
+  background: var(--bg-elev);
+  border: var(--card-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: 1.4rem 1.5rem;
 }
+
+.main > .card:nth-child(1),
+.main > .card:nth-child(2) {
+  grid-column: 1 / -1;
+}
+
+.card > h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.card > h2::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 3px;
+  background: var(--accent);
+}
+
+.card > p {
+  margin-bottom: 1rem;
+}
+
+.error {
+  color: var(--danger) !important;
+  background: var(--danger-soft);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 0.85rem;
+  font-size: 0.875rem;
+  font-weight: 550;
+}
+
+/* ---- Roster -------------------------------------------------------- */
 
 .rosterGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: 1rem;
-  margin-top: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 0.75rem;
 }
 
 .rosterSlot {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) auto;
   align-items: center;
-  gap: 0.5rem;
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
-  padding: 1rem;
-  text-align: center;
+  column-gap: 0.75rem;
+  row-gap: 0.65rem;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: var(--bg-sunken);
+  transition:
+    border-color 0.15s var(--ease),
+    box-shadow 0.15s var(--ease),
+    transform 0.15s var(--ease);
+}
+
+.rosterSlot:hover {
+  background: var(--bg-elev);
+  border-color: var(--border);
+  box-shadow: var(--shadow);
+  transform: translateY(-1px);
 }
 
 .avatar {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
-  background: #e5e7eb;
-  color: #374151;
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-weight: 750;
+  font-size: 0.85rem;
+  color: var(--primary-soft-fg);
+  background: var(--primary-soft);
+}
+
+.rosterSlot:nth-child(3n + 2) .avatar {
+  background: var(--accent-soft);
+  color: var(--accent-fg);
+}
+
+.rosterSlot:nth-child(3n + 3) .avatar {
+  background: var(--fg);
+  color: var(--bg-elev);
 }
 
 .memberName {
-  font-weight: 600;
+  font-weight: 650;
+  font-size: 0.92rem;
+  color: var(--fg);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .inviteButton {
-  margin-top: 0.25rem;
+  grid-column: 1 / -1;
+  width: 100%;
+  min-height: 38px !important;
+  border-style: dashed !important;
+  color: var(--primary) !important;
 }
 
-.error {
-  color: #b42318;
-  margin: 0 0 1rem;
-}
+/* ---- Guest form ---------------------------------------------------- */
 
 .guestForm {
-  margin-top: 1rem;
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px dashed var(--border-strong);
 }
 
 .guestFormRow {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  align-items: center;
+  gap: 0.6rem;
+}
+
+.guestFormRow > input {
+  flex: 1 1 200px;
 }
 
 .guestSetupUrl {
   display: inline-block;
+  margin-top: 0.4rem;
+  padding: 0.4rem 0.6rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-sunken);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8rem;
   word-break: break-all;
-  user-select: all;
-  font-family: monospace;
-  background: #f3f4f6;
-  padding: 0.25rem 0.5rem;
-  border-radius: 4px;
+  color: var(--fg);
 }
 
-.sidebar {
-  width: 320px;
-  flex-shrink: 0;
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
-  padding: 1rem;
+/* ---- Availability sidebar ----------------------------------------- */
+
+.sidebar,
+.sidebarCollapsed {
+  position: sticky;
+  top: 1.5rem;
+  background: var(--bg-elev);
+  border: var(--card-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: 1.25rem;
 }
 
 .sidebarCollapsed {
-  width: auto;
-  flex-shrink: 0;
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
-  padding: 1rem;
+  padding-bottom: 0.6rem;
 }
 
 .sidebarHeader {
@@ -144,39 +250,88 @@
 .availabilityGrid {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
-  overflow-x: auto;
+  gap: 5px;
 }
 
 .availabilityRow {
   display: grid;
-  grid-template-columns: 100px repeat(7, 1fr);
-  gap: 0.25rem;
+  grid-template-columns: minmax(0, 1fr) repeat(7, 24px);
+  gap: 4px;
   align-items: center;
 }
 
 .availabilityMemberCell {
-  font-size: 0.85rem;
-  white-space: nowrap;
+  font-size: 0.8rem;
+  font-weight: 550;
+  color: var(--fg);
   overflow: hidden;
   text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .availabilityDateCell {
-  height: 20px;
-  border-radius: 4px;
-  font-size: 0.7rem;
+  height: 24px;
+  border-radius: 6px;
+  font-size: 0.56rem;
+  line-height: 1.1;
   text-align: center;
+  color: var(--fg-subtle);
+  font-weight: 600;
+}
+
+.availabilityRow:first-child .availabilityDateCell {
+  height: auto;
+  padding-bottom: 4px;
 }
 
 .availabilityAvailable {
-  background: #dcfce7;
+  background: var(--primary);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.15);
 }
 
 .availabilityUnavailable {
-  background: #fee2e2;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--danger-soft),
+    var(--danger-soft) 3px,
+    #f8c9cf 3px,
+    #f8c9cf 6px
+  );
 }
 
 .availabilityUnknown {
-  background: #f0f0f0;
+  background: var(--bg-sunken);
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+
+/* ---- Responsive ---------------------------------------------------- */
+
+@media (max-width: 1100px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar,
+  .sidebarCollapsed {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 1.25rem 1rem 3rem;
+  }
+
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .main {
+    grid-template-columns: 1fr;
+  }
+
+  .rosterGrid {
+    grid-template-columns: 1fr;
+  }
 }
