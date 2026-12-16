@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import simple from "@/components/layout/SimplePage.module.css";
 
 // Guest account-claim form (#72). POSTs to /api/invitations/guest/claim.
 // Copied almost verbatim from app/(public)/join/[code]/join-form.tsx (same
@@ -36,7 +37,7 @@ export default function GuestClaimForm({ token }: { token: string }): React.Reac
 
   if (status === "success") {
     return (
-      <main style={{ padding: "3rem 1.5rem" }}>
+      <main className={simple.page}>
         <h1>You&apos;re all set!</h1>
         <p>Your account has been created.</p>
         <p>
@@ -47,7 +48,7 @@ export default function GuestClaimForm({ token }: { token: string }): React.Reac
   }
 
   return (
-    <main style={{ padding: "3rem 1.5rem" }}>
+    <main className={simple.page}>
       <h1>Finish setting up your account</h1>
       <p>Confirm to finish creating your guest account for this invitation.</p>
       <button onClick={handleClaim} disabled={status === "submitting"}>
