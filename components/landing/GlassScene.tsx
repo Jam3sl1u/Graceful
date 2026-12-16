@@ -89,10 +89,12 @@ function Orbs() {
 export default function GlassScene() {
   const host = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(true);
-  const [reduced, setReduced] = useState(false);
+  // Client-only component (loaded with ssr: false), so window is available.
+  const [reduced] = useState(
+    () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
 
   useEffect(() => {
-    setReduced(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
     const el = host.current;
     if (!el) return;
     const io = new IntersectionObserver(([e]) => setVisible(e?.isIntersecting ?? true));
