@@ -2,7 +2,9 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { CalendarDays, ListMusic, TriangleAlert, UsersRound } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
+import { localTodayISO, summarizeWeeks } from "@/lib/dashboard/summary";
 import styles from "./admin-dashboard.module.css";
 import { PageSkeleton, StateMessage } from "@/components/ui/PageState";
 
@@ -34,6 +36,42 @@ function formatServiceDate(dateStr: string): string {
     month: "long",
     day: "numeric",
   });
+}
+
+// Four at-a-glance figures for the weeks currently shown (cancelled weeks
+// excluded). Labels deliberately avoid the badge wording ("Published",
+// "Draft", "N open conflicts") so each figure reads as a summary.
+function SummaryRow({ weeks }: { weeks: OverviewWeek[] }) {
+  const s = summarizeWeeks(weeks, localTodayISO());
+  const stats = [
+    { icon: CalendarDays, value: String(s.upcoming), label: "Upcoming services", tone: "" },
+    {
+      icon: UsersRound,
+      value: s.confirmedPercent === null ? "—" : `${s.confirmedPercent}%`,
+      label: "Team confirmed",
+      tone: "",
+    },
+    {
+      icon: TriangleAlert,
+      value: String(s.openConflicts),
+      label: "Open conflicts to resolve",
+      tone: s.openConflicts > 0 ? styles.statAlert : "",
+    },
+    { icon: ListMusic, value: `${s.published}/${s.active}`, label: "Setlists out", tone: "" },
+  ];
+  return (
+    <section className={styles.stats} aria-label="Summary">
+      {stats.map(({ icon: Icon, value, label, tone }) => (
+        <div key={label} className={`${styles.stat} ${tone}`}>
+          <span className={styles.statIcon} aria-hidden="true">
+            <Icon size={18} />
+          </span>
+          <span className={styles.statValue}>{value}</span>
+          <span className={styles.statLabel}>{label}</span>
+        </div>
+      ))}
+    </section>
+  );
 }
 
 export default function AdminDashboard() {
@@ -166,6 +204,8 @@ export default function AdminDashboard() {
       </div>
 
       {filterError ? <p role="alert">{filterError}</p> : null}
+
+      {weeks.length > 0 ? <SummaryRow weeks={weeks} /> : null}
 
       {weeks.length === 0 ? (
         <p>No service weeks match these filters.</p>
