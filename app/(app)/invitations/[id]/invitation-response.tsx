@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/Button";
 import type { EventType, InvitationStatus } from "@/types/domain";
 import { notifyUnreadChanged } from "@/components/layout/NotificationBell";
 import styles from "./invitation-response.module.css";
+import { PageSkeleton } from "@/components/ui/PageState";
 
 // Data shape returned by GET /api/invitations/:id, wrapped in { data }
 // (types/api.ts). Mirrors PublicInvitationLookup (app/api/invitations/
@@ -254,7 +255,7 @@ export default function InvitationResponse({ invitationId }: { invitationId: str
   if (view === "loading") {
     return (
       <main className={styles.container}>
-        <p>Loading…</p>
+        <PageSkeleton variant="card" />
       </main>
     );
   }

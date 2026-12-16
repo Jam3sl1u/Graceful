@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
 import type { EventType, InvitationStatus, VocalCapability } from "@/types/domain";
 import styles from "./member-week-view.module.css";
+import { PageSkeleton, StateMessage } from "@/components/ui/PageState";
 
 // Data shapes mirror the `{ data }`-wrapped response body of
 // GET /api/service-weeks/:id/member-view (types/api.ts envelope). Kept
@@ -159,7 +160,7 @@ export default function MemberWeekView({ serviceWeekId }: { serviceWeekId: strin
   if (view === "loading") {
     return (
       <main className={styles.container}>
-        <p>Loading…</p>
+        <PageSkeleton variant="week" />
       </main>
     );
   }
@@ -167,8 +168,9 @@ export default function MemberWeekView({ serviceWeekId }: { serviceWeekId: strin
   if (view === "forbidden") {
     return (
       <main className={styles.container}>
-        <h1>You don&apos;t have access to this week</h1>
-        <p>This screen is available to members of this church group only.</p>
+        <StateMessage tone="locked" title="You don't have access to this week">
+          This screen is available to members of this church group only.
+        </StateMessage>
       </main>
     );
   }
@@ -176,7 +178,7 @@ export default function MemberWeekView({ serviceWeekId }: { serviceWeekId: strin
   if (view === "not-found") {
     return (
       <main className={styles.container}>
-        <h1>Service week not found</h1>
+        <StateMessage tone="missing" title="Service week not found" />
       </main>
     );
   }
@@ -184,8 +186,9 @@ export default function MemberWeekView({ serviceWeekId }: { serviceWeekId: strin
   if (view === "error") {
     return (
       <main className={styles.container}>
-        <h1>Something went wrong</h1>
-        <p>Please try again later.</p>
+        <StateMessage tone="error" title="Something went wrong">
+          Please try again later.
+        </StateMessage>
       </main>
     );
   }

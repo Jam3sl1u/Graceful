@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
 import { SONG_KEY_OPTIONS } from "@/schemas/songs";
 import styles from "./setlist-builder.module.css";
+import { PageSkeleton, StateMessage } from "@/components/ui/PageState";
 
 // Data shapes mirror the `{ data }`-wrapped response bodies of the endpoints
 // this screen reads (types/api.ts envelope). Kept local/minimal (only the
@@ -348,7 +349,7 @@ export default function SetlistBuilder({ setlistId }: { setlistId: string }) {
   if (view === "loading") {
     return (
       <main className={styles.container}>
-        <p>Loading…</p>
+        <PageSkeleton variant="split" />
       </main>
     );
   }
@@ -356,8 +357,9 @@ export default function SetlistBuilder({ setlistId }: { setlistId: string }) {
   if (view === "forbidden") {
     return (
       <main className={styles.container}>
-        <h1>You don&apos;t have access to this page</h1>
-        <p>This screen is available to Set Leaders and Admins only.</p>
+        <StateMessage tone="locked" title="You don't have access to this page">
+          This screen is available to Set Leaders and Admins only.
+        </StateMessage>
       </main>
     );
   }
@@ -365,7 +367,7 @@ export default function SetlistBuilder({ setlistId }: { setlistId: string }) {
   if (view === "not-found") {
     return (
       <main className={styles.container}>
-        <h1>Setlist not found</h1>
+        <StateMessage tone="missing" title="Setlist not found" />
       </main>
     );
   }
@@ -373,8 +375,9 @@ export default function SetlistBuilder({ setlistId }: { setlistId: string }) {
   if (view === "error") {
     return (
       <main className={styles.container}>
-        <h1>Something went wrong</h1>
-        <p>Please try again later.</p>
+        <StateMessage tone="error" title="Something went wrong">
+          Please try again later.
+        </StateMessage>
       </main>
     );
   }

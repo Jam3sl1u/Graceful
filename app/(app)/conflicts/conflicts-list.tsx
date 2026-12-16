@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import styles from "./conflicts-list.module.css";
+import { PageSkeleton, StateMessage } from "@/components/ui/PageState";
 
 // Data shape returned by GET /api/conflicts, wrapped in { data } (types/api.ts).
 // Subset of OpenConflict (app/api/conflicts/handler.ts) needed by this screen.
@@ -69,7 +70,7 @@ export default function ConflictsList() {
   if (view === "loading") {
     return (
       <main className={styles.container}>
-        <p>Loading…</p>
+        <PageSkeleton variant="list" />
       </main>
     );
   }
@@ -77,8 +78,9 @@ export default function ConflictsList() {
   if (view === "forbidden") {
     return (
       <main className={styles.container}>
-        <h1>You don&apos;t have access to this page</h1>
-        <p>This screen is available to Set Leaders and Admins only.</p>
+        <StateMessage tone="locked" title="You don't have access to this page">
+          This screen is available to Set Leaders and Admins only.
+        </StateMessage>
       </main>
     );
   }
@@ -86,8 +88,9 @@ export default function ConflictsList() {
   if (view === "error") {
     return (
       <main className={styles.container}>
-        <h1>Something went wrong</h1>
-        <p>Please try again later.</p>
+        <StateMessage tone="error" title="Something went wrong">
+          Please try again later.
+        </StateMessage>
       </main>
     );
   }

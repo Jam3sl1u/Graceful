@@ -12,6 +12,7 @@ import {
 } from "@/lib/notifications/inbox-links";
 import { notifyUnreadChanged } from "@/components/layout/NotificationBell";
 import styles from "./notification-inbox.module.css";
+import { PageSkeleton, StateMessage } from "@/components/ui/PageState";
 
 // Data shape returned by GET /api/notifications, wrapped in { data }
 // (types/api.ts). Mirrors NotificationItem (app/api/notifications/handler.ts)
@@ -126,7 +127,7 @@ export default function NotificationInbox() {
   if (view === "loading") {
     return (
       <main className={styles.container}>
-        <p>Loading…</p>
+        <PageSkeleton variant="list" />
       </main>
     );
   }
@@ -134,8 +135,9 @@ export default function NotificationInbox() {
   if (view === "error") {
     return (
       <main className={styles.container}>
-        <h1>Something went wrong</h1>
-        <p>Please try again later.</p>
+        <StateMessage tone="error" title="Something went wrong">
+          Please try again later.
+        </StateMessage>
       </main>
     );
   }

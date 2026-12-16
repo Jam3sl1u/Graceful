@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import type { EventType, InvitationStatus } from "@/types/domain";
 import styles from "./invite-response.module.css";
+import { PageSkeleton } from "@/components/ui/PageState";
 
 // Data shape returned by GET /api/invitations/respond/:token, wrapped in
 // { data } (types/api.ts). Mirrors PublicInvitationLookup
@@ -237,7 +238,7 @@ export default function InviteResponse({ token }: { token: string }) {
   if (view === "loading") {
     return (
       <main className={styles.container}>
-        <p>Loading…</p>
+        <PageSkeleton variant="card" />
       </main>
     );
   }

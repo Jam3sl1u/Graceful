@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Badge } from "@/components/ui/Badge";
 import styles from "./admin-dashboard.module.css";
+import { PageSkeleton, StateMessage } from "@/components/ui/PageState";
 
 // Data shape returned by GET /api/service-weeks/overview, wrapped in { data }
 // (types/api.ts). Kept local/minimal rather than importing the handler's
@@ -101,7 +102,7 @@ export default function AdminDashboard() {
   if (view === "loading") {
     return (
       <main className={styles.container}>
-        <p>Loading…</p>
+        <PageSkeleton variant="tiles" />
       </main>
     );
   }
@@ -109,8 +110,9 @@ export default function AdminDashboard() {
   if (view === "forbidden") {
     return (
       <main className={styles.container}>
-        <h1>You don&apos;t have access to this page</h1>
-        <p>This screen is available to Set Leaders and Admins only.</p>
+        <StateMessage tone="locked" title="You don't have access to this page">
+          This screen is available to Set Leaders and Admins only.
+        </StateMessage>
       </main>
     );
   }
@@ -118,8 +120,9 @@ export default function AdminDashboard() {
   if (view === "error") {
     return (
       <main className={styles.container}>
-        <h1>Something went wrong</h1>
-        <p>Please try again later.</p>
+        <StateMessage tone="error" title="Something went wrong">
+          Please try again later.
+        </StateMessage>
       </main>
     );
   }

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import styles from "./conflict-resolution.module.css";
+import { PageSkeleton } from "@/components/ui/PageState";
 
 // Data shape returned by GET /api/conflicts, wrapped in { data } (types/api.ts).
 // Subset of OpenConflict (app/api/conflicts/handler.ts) needed by this screen.
@@ -106,7 +107,7 @@ export default function ConflictResolution({ conflictId }: { conflictId: string 
   if (view === "loading") {
     return (
       <main className={styles.container}>
-        <p>Loading…</p>
+        <PageSkeleton variant="card" />
       </main>
     );
   }
