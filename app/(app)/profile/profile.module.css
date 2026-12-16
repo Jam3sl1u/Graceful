@@ -126,3 +126,10 @@
     align-items: flex-start;
   }
 }
+
+/* Shortcuts mean nothing on a touch-only device. */
+@media (hover: none) and (pointer: coarse) {
+  .keyboardOnly {
+    display: none;
+  }
+}

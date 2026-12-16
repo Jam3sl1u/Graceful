@@ -42,7 +42,7 @@ export default async function ProfilePage() {
         <ThemePicker />
       </section>
 
-      <section className={styles.card}>
+      <section className={`${styles.card} ${styles.keyboardOnly}`}>
         <h2>
           <Keyboard size={18} aria-hidden="true" /> Shortcuts
         </h2>
