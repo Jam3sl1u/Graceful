@@ -1,26 +1,192 @@
 .shell {
   display: flex;
   min-height: 100vh;
+  min-height: 100dvh;
 }
+
+/* ---- Glass icon rail (desktop) -------------------------------------- */
 
 .sidebar {
-  width: 220px;
-  border-right: 1px solid var(--color-border);
-  padding: 1rem;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  width: var(--sidebar-w);
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem 0.6rem;
 }
 
-.sidebarHeader {
-  font-weight: 600;
+.sidebar::before {
+  content: "";
+  position: absolute;
+  inset: 0.75rem 0.5rem 0.75rem 0.75rem;
+  z-index: -1;
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-lg);
+}
+
+.brand {
+  display: inline-flex;
+  padding: 0.6rem 0 1.25rem;
+  filter: drop-shadow(0 0 14px rgba(255, 213, 74, 0.35));
+}
+
+.brandName {
+  display: none;
 }
 
 .nav {
-  margin-top: 1.5rem;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  align-items: center;
+  gap: 0.35rem;
+  width: 100%;
+}
+
+.navGroup {
+  width: 28px;
+  height: 1px;
+  margin: 0.5rem 0;
+  overflow: hidden;
+  font-size: 0;
+  background: var(--border-strong);
+}
+
+.navGroup:first-child {
+  display: none;
+}
+
+.navItem,
+.navBell > a {
+  position: relative;
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center !important;
+  gap: 4px;
+  width: 64px !important;
+  height: 60px !important;
+  border-radius: 16px;
+  color: var(--fg-subtle) !important;
+  font-size: 0.64rem;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  transition:
+    background 0.2s var(--ease),
+    color 0.2s var(--ease),
+    box-shadow 0.2s var(--ease);
+}
+
+.navItem:hover,
+.navBell > a:hover {
+  color: var(--fg) !important;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.navItemActive,
+.navItemActive > a {
+  color: var(--fg) !important;
+  background: linear-gradient(160deg, rgba(111, 150, 255, 0.35), rgba(61, 99, 242, 0.18));
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.15) inset,
+    0 10px 24px -12px rgba(91, 134, 255, 0.9);
+}
+
+.navItemActive svg,
+.navItemActive > a svg {
+  color: var(--accent);
+  filter: drop-shadow(0 0 6px rgba(255, 213, 74, 0.6));
+}
+
+.navLabel {
+  white-space: nowrap;
+}
+
+.sidebarFooter {
+  margin-top: auto;
+  padding: 1rem 0;
+}
+
+.footerDot {
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: var(--glow-yellow);
+  animation: pulse 3s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.45;
+    transform: scale(0.8);
+  }
 }
 
 .content {
   flex: 1;
-  padding: 1.5rem;
+  min-width: 0;
+}
+
+/* ---- Phones: floating glass dock -------------------------------------- */
+
+@media (max-width: 899px) {
+  .shell {
+    display: block;
+    padding-bottom: calc(80px + env(safe-area-inset-bottom));
+  }
+
+  .sidebar {
+    position: static;
+    height: auto;
+    width: auto;
+    flex-direction: row;
+    padding: 1rem 1.25rem 0;
+  }
+
+  .sidebar::before,
+  .sidebarFooter,
+  .navGroup {
+    display: none;
+  }
+
+  .brand {
+    padding: 0;
+  }
+
+  .nav {
+    position: fixed;
+    z-index: 40;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: calc(0.75rem + env(safe-area-inset-bottom));
+    flex-direction: row;
+    justify-content: space-around;
+    width: auto;
+    padding: 0.4rem;
+    border-radius: 24px;
+    background: rgba(13, 21, 51, 0.72);
+    backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--border-strong);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .navItem,
+  .navBell > a {
+    width: auto !important;
+    flex: 1;
+    height: 56px !important;
+  }
+
+  .navBell {
+    flex: 1;
+    display: flex;
+  }
 }
