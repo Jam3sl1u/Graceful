@@ -1,6 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { ClerkProvider } from "@clerk/nextjs";
+import { Geist, Outfit } from "next/font/google";
 import "./globals.css";
+
+// Self-hosted by next/font at build time — no runtime request to Google, so
+// the CSP's `font-src 'self'` is unaffected.
+const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
+const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit", display: "swap" });
 
 export const metadata: Metadata = {
   title: "Graceful",
@@ -19,7 +25,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#4f46e5",
+  themeColor: "#eef1f7",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -39,7 +45,7 @@ export const dynamic = "force-dynamic";
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <ClerkProvider>
-      <html lang="en">
+      <html lang="en" className={`${geist.variable} ${outfit.variable}`}>
         <body>{children}</body>
       </html>
     </ClerkProvider>
