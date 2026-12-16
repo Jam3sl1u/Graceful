@@ -1,5 +1,6 @@
 import { auth } from "@clerk/nextjs/server";
 import GuestClaimForm from "./guest-claim-form";
+import simple from "@/components/layout/SimplePage.module.css";
 
 // Guest account-setup screen (#72). A brand-new guest's invitation email
 // (once #68 sends it) links here instead of straight to /invite/:token,
@@ -16,7 +17,7 @@ export default async function GuestClaimPage({
   if (!userId) {
     const redirectPath = `/guest/${token}`;
     return (
-      <main style={{ padding: "3rem 1.5rem" }}>
+      <main className={simple.page}>
         <h1>Create your account</h1>
         <p>You need an account before you can finish setting up this invitation.</p>
         <p>
