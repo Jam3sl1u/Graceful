@@ -235,7 +235,7 @@
 
 .teamMember:nth-child(2n) .avatar {
   background: var(--accent-soft);
-  color: var(--accent-fg);
+  color: var(--yellow-300);
 }
 
 .memberName {
@@ -351,7 +351,7 @@
   padding: 0.15rem 0.6rem;
   border-radius: var(--radius-pill);
   background: var(--accent-soft);
-  color: var(--accent-fg) !important;
+  color: var(--yellow-300) !important;
   font-size: 0.75rem;
   font-weight: 700;
   text-transform: capitalize;

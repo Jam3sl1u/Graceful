@@ -111,17 +111,14 @@ body {
 }
 
 /* The aurora: fixed, so every page sits under the same night sky. */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
+body {
   background:
     radial-gradient(60vw 45vh at 12% -5%, rgba(79, 125, 255, 0.32), transparent 70%),
     radial-gradient(45vw 40vh at 95% 5%, rgba(255, 213, 74, 0.16), transparent 70%),
     radial-gradient(55vw 50vh at 70% 110%, rgba(56, 92, 255, 0.22), transparent 70%),
     var(--bg);
+  background-attachment: fixed;
+  min-height: 100vh;
 }
 
 a {

@@ -34,12 +34,12 @@
   padding: 0.9rem 1.1rem;
   border-radius: var(--radius);
   background: var(--accent-soft);
-  border: 1px solid var(--yellow-300);
+  border: 1px solid rgba(255, 213, 74, 0.35);
 }
 
 .lockedBanner p {
   margin: 0;
-  color: var(--accent-fg);
+  color: var(--yellow-300);
   font-weight: 600;
 }
 
