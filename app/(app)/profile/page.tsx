@@ -1,4 +1,5 @@
 import { currentUser } from "@clerk/nextjs/server";
+import simple from "@/components/layout/SimplePage.module.css";
 
 export default async function ProfilePage() {
   const user = await currentUser();
@@ -7,7 +8,7 @@ export default async function ProfilePage() {
   const email = user?.primaryEmailAddress?.emailAddress ?? "—";
 
   return (
-    <main style={{ padding: "3rem 1.5rem" }}>
+    <main className={simple.page}>
       <h1>Profile</h1>
       <p>Name: {name}</p>
       <p>Email: {email}</p>

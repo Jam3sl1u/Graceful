@@ -1,0 +1,62 @@
+/* Shared look for the small single-purpose pages (join, guest claim,
+   profile, library): a centred card with a primary action. */
+.page {
+  max-width: 520px;
+  margin: 3rem auto;
+  padding: 2rem 1.75rem;
+  border: var(--card-border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-elev);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--shadow-lg);
+  border-top: 5px solid var(--accent);
+}
+
+.page h1 {
+  margin-bottom: 0.75rem;
+}
+
+.page a {
+  color: var(--primary);
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-color: var(--yellow-300);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 3px;
+}
+
+.page button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 50px;
+  margin-top: 0.5rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--primary);
+  color: var(--primary-fg);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.page button:disabled {
+  opacity: 0.55;
+  cursor: progress;
+}
+
+.page [role="alert"] {
+  margin-top: 1rem;
+  padding: 0.6rem 0.85rem;
+  border-radius: var(--radius-sm);
+  background: var(--danger-soft);
+  color: var(--danger);
+  font-weight: 550;
+}
+
+@media (max-width: 560px) {
+  .page {
+    margin: 1.25rem 1rem;
+  }
+}

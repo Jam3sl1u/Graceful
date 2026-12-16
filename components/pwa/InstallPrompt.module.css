@@ -1,38 +1,46 @@
 .banner {
   position: fixed;
   left: 50%;
-  bottom: 0;
+  bottom: calc(1rem + env(safe-area-inset-bottom));
   transform: translateX(-50%);
-  width: 100%;
-  max-width: 480px;
-  z-index: 100;
-  border: 1px solid var(--color-border);
-  border-radius: 8px 8px 0 0;
-  background: var(--color-bg);
-  color: var(--color-fg);
-  padding: 1rem 1.25rem;
-  padding-bottom: max(1rem, env(safe-area-inset-bottom));
-  box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.08);
+  width: calc(100% - 1.5rem);
+  max-width: 440px;
+  z-index: 60;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-elev);
+  color: var(--fg);
+  padding: 1.1rem 1.25rem;
+  box-shadow: var(--shadow-lg);
+  border-top: 4px solid var(--accent);
 }
 
 .heading {
   margin: 0;
+  font-family: var(--font-display);
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: 750;
+  color: var(--fg);
 }
 
 .body {
-  margin: 0.5rem 0 1rem;
-  opacity: 0.75;
+  margin: 0.35rem 0 1rem;
+  font-size: 0.9rem;
 }
 
 .actions {
   display: flex;
-  gap: 0.75rem;
+  gap: 0.6rem;
   justify-content: flex-end;
 }
 
 .dismiss {
   min-height: 44px;
   min-width: 44px;
+}
+
+@media (max-width: 899px) {
+  .banner {
+    bottom: calc(1rem + env(safe-area-inset-bottom));
+  }
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import simple from "@/components/layout/SimplePage.module.css";
 
 // Invite-code join form (issue #25). POSTs to /api/church-group/join.
 //
@@ -38,7 +39,7 @@ export default function JoinForm({ code }: { code: string }) {
 
   if (status === "success") {
     return (
-      <main style={{ padding: "3rem 1.5rem" }}>
+      <main className={simple.page}>
         <h1>You&apos;re in!</h1>
         <p>You have joined the church group.</p>
       </main>
@@ -46,7 +47,7 @@ export default function JoinForm({ code }: { code: string }) {
   }
 
   return (
-    <main style={{ padding: "3rem 1.5rem" }}>
+    <main className={simple.page}>
       <h1>Join church group</h1>
       <p>Invite code: {code}</p>
       <button onClick={handleJoin} disabled={status === "submitting"}>
