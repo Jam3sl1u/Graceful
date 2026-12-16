@@ -45,8 +45,12 @@ export function CommandPalette() {
 
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
-      const target = e.target as HTMLElement | null;
-      const typing = target?.closest("input, textarea, select, [contenteditable='true']");
+      // The target can be the window or document (no .closest) when nothing
+      // is focused, so only Elements count as "typing in a field".
+      const target = e.target;
+      const typing =
+        target instanceof Element &&
+        target.closest("input, textarea, select, [contenteditable='true']") !== null;
       if ((e.key === "k" && (e.metaKey || e.ctrlKey)) || (e.key === "/" && !typing)) {
         e.preventDefault();
         setOpen((o) => !o);
