@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Command } from "cmdk";
 import {
@@ -56,25 +56,24 @@ export function CommandPalette() {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  const loadWeeks = useCallback(async () => {
-    if (weeks !== null) return;
-    try {
-      const res = await fetch("/api/service-weeks");
-      if (!res.ok) {
-        setWeeks([]);
-        return;
+  // Load recent weeks the first time the palette opens, however it was
+  // opened (shortcut or trigger button).
+  useEffect(() => {
+    if (!open || weeks !== null) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetch("/api/service-weeks");
+        const list: WeekSummary[] = res.ok ? (await res.json()).data.serviceWeeks : [];
+        if (!cancelled) setWeeks(list.slice(0, 6));
+      } catch {
+        if (!cancelled) setWeeks([]);
       }
-      const body = await res.json();
-      setWeeks((body.data.serviceWeeks as WeekSummary[]).slice(0, 6));
-    } catch {
-      setWeeks([]);
-    }
-  }, [weeks]);
-
-  function handleOpenChange(next: boolean) {
-    setOpen(next);
-    if (next) void loadWeeks();
-  }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [open, weeks]);
 
   function go(href: string) {
     setOpen(false);
@@ -83,7 +82,7 @@ export function CommandPalette() {
 
   return (
     <>
-      <button type="button" className={styles.trigger} onClick={() => handleOpenChange(true)}>
+      <button type="button" className={styles.trigger} onClick={() => setOpen(true)}>
         <Search size={16} aria-hidden="true" />
         <span className={styles.triggerLabel}>Jump to…</span>
         <kbd className={styles.kbd}>⌘K</kbd>
@@ -91,7 +90,7 @@ export function CommandPalette() {
 
       <Command.Dialog
         open={open}
-        onOpenChange={handleOpenChange}
+        onOpenChange={setOpen}
         label="Command menu"
         overlayClassName={styles.overlay}
         contentClassName={styles.dialog}
