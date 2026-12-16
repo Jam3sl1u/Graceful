@@ -1,6 +1,16 @@
 import type { Metadata, Viewport } from "next";
 import { ClerkProvider } from "@clerk/nextjs";
+import { Bricolage_Grotesque, DM_Sans } from "next/font/google";
 import "./globals.css";
+
+// Self-hosted by next/font at build time — no runtime request to Google, so
+// the CSP's `font-src 'self'` is unaffected.
+const bricolage = Bricolage_Grotesque({
+  subsets: ["latin"],
+  variable: "--font-bricolage",
+  display: "swap",
+});
+const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans", display: "swap" });
 
 export const metadata: Metadata = {
   title: "Graceful",
@@ -19,7 +29,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#4f46e5",
+  themeColor: "#ffd23f",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -39,7 +49,7 @@ export const dynamic = "force-dynamic";
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <ClerkProvider>
-      <html lang="en">
+      <html lang="en" className={`${bricolage.variable} ${dmSans.variable}`}>
         <body>{children}</body>
       </html>
     </ClerkProvider>
