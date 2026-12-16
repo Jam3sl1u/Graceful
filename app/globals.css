@@ -1,24 +1,230 @@
+/* ==========================================================================
+   Graceful — "Daybreak" design system
+   Crisp white surfaces, deep-blue ink, a sunrise-yellow accent.
+   Every screen module reads these tokens, so the whole app re-themes here.
+   ========================================================================== */
+
 :root {
-  --color-bg: #ffffff;
-  --color-fg: #1a1a1a;
-  --color-border: #e2e2e2;
-  --color-accent: #4f46e5;
+  /* Brand */
+  --blue-50: #eef3ff;
+  --blue-100: #dbe5ff;
+  --blue-200: #b9ccff;
+  --blue-400: #6b8dff;
+  --blue-500: #3d6bff;
+  --blue-600: #2453f0;
+  --blue-700: #1b3fc4;
+  --blue-900: #0b1b4a;
+  --yellow-50: #fffbea;
+  --yellow-100: #fff3c4;
+  --yellow-300: #ffdf6b;
+  --yellow-400: #ffcf33;
+  --yellow-500: #f5b800;
+  --yellow-700: #8a5a00;
+
+  /* Semantic */
+  --bg: #f7f9fd;
+  --bg-elev: #ffffff;
+  --bg-sunken: #f0f3fa;
+  --fg: #0d1631;
+  --fg-muted: #4a5578;
+  --fg-subtle: #8590b0;
+  --border: #e3e8f4;
+  --border-strong: #cfd7ea;
+
+  --primary: var(--blue-600);
+  --primary-hover: var(--blue-700);
+  --primary-fg: #ffffff;
+  --primary-soft: var(--blue-50);
+  --primary-soft-fg: var(--blue-700);
+  --accent: var(--yellow-400);
+  --accent-fg: #3a2a00;
+  --accent-soft: var(--yellow-100);
+
+  --success: #12805c;
+  --success-soft: #dcf5ea;
+  --warning: var(--yellow-700);
+  --warning-soft: var(--yellow-100);
+  --danger: #c8283d;
+  --danger-soft: #fde4e7;
+  --neutral-soft: #eef1f7;
+  --neutral-fg: #4a5578;
+
+  /* Shape & depth */
+  --radius-sm: 8px;
+  --radius: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+  --card-border: 1px solid var(--border);
+  --shadow-sm: 0 1px 2px rgba(13, 22, 49, 0.04), 0 1px 1px rgba(13, 22, 49, 0.03);
+  --shadow: 0 1px 2px rgba(13, 22, 49, 0.04), 0 8px 24px -12px rgba(13, 22, 49, 0.12);
+  --shadow-lg: 0 24px 60px -20px rgba(13, 22, 49, 0.25);
+  --ring: 0 0 0 3px rgba(61, 107, 255, 0.28);
+
+  /* Type */
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: var(--font-jakarta), var(--font-sans);
+  --display-weight: 750;
+  --display-tracking: -0.025em;
+
+  /* Motion & layout */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --page-max: 1180px;
+  --sidebar-w: 248px;
+
+  /* Legacy names kept so nothing else breaks */
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-border: var(--border);
+  --color-accent: var(--primary);
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
 }
 
 html,
 body {
   padding: 0;
   margin: 0;
-  background: var(--color-bg);
-  color: var(--color-fg);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
 }
 
 a {
   color: inherit;
   text-decoration: none;
+}
+
+::selection {
+  background: var(--yellow-300);
+  color: var(--fg);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: var(--display-tracking);
+  color: var(--fg);
+  margin: 0 0 0.5rem;
+  line-height: 1.15;
+}
+
+h1 {
+  font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.15rem);
+  font-weight: var(--display-weight);
+}
+
+h2 {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+h3 {
+  font-size: 0.95rem;
+  font-weight: 650;
+}
+
+p {
+  margin: 0 0 0.75rem;
+  color: var(--fg-muted);
+}
+
+/* ---- Form controls (shared by every screen) ---------------------------- */
+
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+  font: inherit;
+  font-size: 0.925rem;
+  color: var(--fg);
+  background: var(--bg-elev);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 0.8rem;
+  min-height: 44px;
+  transition:
+    border-color 0.15s var(--ease),
+    box-shadow 0.15s var(--ease);
+}
+
+textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--fg-subtle);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--blue-500);
+  box-shadow: var(--ring);
+}
+
+input:disabled,
+select:disabled,
+textarea:disabled {
+  background: var(--bg-sunken);
+  color: var(--fg-subtle);
+  cursor: not-allowed;
+}
+
+label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--fg-muted);
+}
+
+/* Unstyled raw <button>s inside screens (e.g. "Collapse", "Mark all read") */
+main button:not([class]) {
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--primary-soft-fg);
+  background: var(--primary-soft);
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  padding: 0.45rem 0.95rem;
+  min-height: 36px;
+  cursor: pointer;
+  transition: background 0.15s var(--ease);
+}
+
+main button:not([class]):hover:not(:disabled) {
+  background: var(--blue-100);
+}
+
+main button:not([class]):disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 2px solid var(--blue-500);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
