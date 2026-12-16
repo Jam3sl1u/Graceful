@@ -1,24 +1,247 @@
+/* ==========================================================================
+   Graceful — "Sunday Best" design system
+   Playful neo-brutalism: electric blue, sunshine yellow, navy ink outlines,
+   hard offset shadows and chunky rounded shapes.
+   ========================================================================== */
+
 :root {
-  --color-bg: #ffffff;
-  --color-fg: #1a1a1a;
-  --color-border: #e2e2e2;
-  --color-accent: #4f46e5;
+  /* Brand */
+  --blue-50: #eaf0ff;
+  --blue-100: #d3e0ff;
+  --blue-200: #10163a;
+  --blue-400: #10163a;
+  --blue-500: #2f5bff;
+  --blue-600: #2450ff;
+  --blue-700: #1a3ce0;
+  --blue-900: #10163a;
+  --yellow-50: #fffbe0;
+  --yellow-100: #fff2a8;
+  --yellow-300: #ffe066;
+  --yellow-400: #ffd23f;
+  --yellow-500: #f5bd00;
+  --yellow-700: #10163a;
+
+  /* Semantic */
+  --ink: #10163a;
+  --bg: #fffdf5;
+  --bg-elev: #ffffff;
+  --bg-sunken: #f3f1e8;
+  --fg: var(--ink);
+  --fg-muted: #3d4366;
+  --fg-subtle: #7a7f99;
+  --border: var(--ink);
+  --border-strong: var(--ink);
+
+  --primary: var(--blue-600);
+  --primary-hover: var(--blue-700);
+  --primary-fg: #ffffff;
+  --primary-soft: var(--blue-50);
+  --primary-soft-fg: var(--blue-600);
+  --accent: var(--yellow-400);
+  --accent-fg: var(--ink);
+  --accent-soft: var(--yellow-100);
+
+  --success: #0c7a4f;
+  --success-soft: #c7f5dc;
+  --warning: var(--ink);
+  --warning-soft: var(--yellow-400);
+  --danger: #d62839;
+  --danger-soft: #ffd9dc;
+  --neutral-soft: #ffffff;
+  --neutral-fg: var(--ink);
+
+  /* Shape & depth: outlines + hard offset shadows */
+  --radius-sm: 10px;
+  --radius: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+  --stroke: 2.5px;
+  --card-border: var(--stroke) solid var(--ink);
+  --shadow-sm: 3px 3px 0 var(--ink);
+  --shadow: 5px 5px 0 var(--ink);
+  --shadow-lg: 8px 8px 0 var(--ink);
+  --ring: 0 0 0 3px var(--yellow-400);
+
+  /* Type */
+  --font-sans: var(--font-dm-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: var(--font-bricolage), var(--font-sans);
+  --display-weight: 800;
+  --display-tracking: -0.035em;
+
+  /* Motion & layout */
+  --ease: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --page-max: 1180px;
+  --sidebar-w: 0px;
+
+  /* Legacy names */
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-border: var(--border);
+  --color-accent: var(--primary);
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
 }
 
 html,
 body {
   padding: 0;
   margin: 0;
-  background: var(--color-bg);
-  color: var(--color-fg);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 15.5px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* a dotted "paper" so the outlined cards feel stuck onto something */
+body {
+  background-color: var(--bg);
+  background-image: radial-gradient(rgba(16, 22, 58, 0.12) 1px, transparent 1px);
+  background-size: 22px 22px;
 }
 
 a {
   color: inherit;
   text-decoration: none;
+}
+
+::selection {
+  background: var(--yellow-400);
+  color: var(--ink);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: var(--display-tracking);
+  color: var(--fg);
+  margin: 0 0 0.5rem;
+  line-height: 1.05;
+}
+
+h1 {
+  font-size: clamp(1.9rem, 1.3rem + 2vw, 2.9rem);
+  font-weight: var(--display-weight);
+}
+
+h2 {
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+h3 {
+  font-size: 1rem;
+  font-weight: 750;
+}
+
+p {
+  margin: 0 0 0.75rem;
+  color: var(--fg-muted);
+}
+
+/* ---- Form controls ------------------------------------------------------ */
+
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--fg);
+  background: #fff;
+  border: var(--stroke) solid var(--ink);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 0.8rem;
+  min-height: 46px;
+  transition:
+    box-shadow 0.15s ease,
+    transform 0.15s ease;
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--fg-subtle);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  box-shadow: var(--shadow-sm);
+  transform: translate(-1px, -1px);
+}
+
+input:disabled,
+select:disabled,
+textarea:disabled {
+  background: var(--bg-sunken);
+  color: var(--fg-subtle);
+  cursor: not-allowed;
+}
+
+label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--fg);
+}
+
+main button:not([class]) {
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--yellow-400);
+  border: var(--stroke) solid var(--ink);
+  border-radius: var(--radius-pill);
+  padding: 0.4rem 1rem;
+  min-height: 38px;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform 0.15s var(--ease),
+    box-shadow 0.15s var(--ease);
+}
+
+main button:not([class]):hover:not(:disabled) {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+main button:not([class]):active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 var(--ink);
+}
+
+main button:not([class]):disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--blue-600);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

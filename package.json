@@ -35,6 +35,8 @@
     "@supabase/supabase-js": "^2.112.4",
     "@upstash/qstash": "^2.11.3",
     "@upstash/redis": "^1.38.4",
+    "lucide-react": "^1.92.0",
+    "motion": "^15.0.3",
     "next": "^16.4.6",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
