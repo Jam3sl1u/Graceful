@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { Bell } from "lucide-react";
 import styles from "./NotificationBell.module.css";
 
 // Custom event dispatched whenever a caller changes the unread notification
@@ -14,7 +15,9 @@ export function notifyUnreadChanged(): void {
   window.dispatchEvent(new Event(UNREAD_CHANGED_EVENT));
 }
 
-export function NotificationBell(): React.JSX.Element {
+// `label` renders visible text next to the icon when the bell sits inside
+// the app shell's nav (the accessible name comes from aria-label either way).
+export function NotificationBell({ label }: { label?: string } = {}): React.JSX.Element {
   const [unreadCount, setUnreadCount] = useState(0);
 
   useEffect(() => {
@@ -50,8 +53,9 @@ export function NotificationBell(): React.JSX.Element {
   return (
     <Link href="/notifications" aria-label="Notifications" className={styles.link}>
       <span className={styles.icon} aria-hidden="true">
-        🔔
+        <Bell size={20} strokeWidth={1.9} />
       </span>
+      {label ? <span className={styles.label}>{label}</span> : null}
       {unreadCount > 0 ? (
         <span className={styles.badge} aria-label={`${unreadCount} unread notifications`}>
           {badgeText}

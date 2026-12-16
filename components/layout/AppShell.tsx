@@ -1,19 +1,25 @@
-import { NotificationBell } from "./NotificationBell";
+import Link from "next/link";
+import { AppNav } from "./AppNav";
+import { BrandMark } from "./BrandMark";
+import { CommandPalette } from "./CommandPalette";
 import styles from "./AppShell.module.css";
 
-// TODO(Sprint 1+): real nav (dashboard, week view, setlists, profile) once
-// church-group + role data is wired up — notifications is now wired up
-// (#73).
+// Chorus: a quiet top bar (brand + ⌘K) and a floating dock for navigation
+// on every screen size. Each screen renders its own <main>.
 export function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <div className={styles.shell}>
-      <aside className={styles.sidebar}>
-        <div className={styles.sidebarHeader}>Graceful</div>
-        <nav className={styles.nav}>
-          <NotificationBell />
-        </nav>
-      </aside>
-      <main className={styles.content}>{children}</main>
+      <header className={styles.topbar}>
+        <Link href="/dashboard" className={styles.brand}>
+          <BrandMark size={32} />
+          <span className={styles.brandName}>Graceful</span>
+        </Link>
+        <CommandPalette />
+      </header>
+      <div className={styles.content}>{children}</div>
+      <div className={styles.dockWrap}>
+        <AppNav />
+      </div>
     </div>
   );
 }
