@@ -388,4 +388,11 @@
   .header {
     padding: 1.5rem 1.25rem;
   }
+
+  .header::before {
+    top: -50px;
+    right: -50px;
+    width: 130px;
+    height: 130px;
+  }
 }

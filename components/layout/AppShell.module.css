@@ -93,6 +93,13 @@
   order: 10;
 }
 
+/* the active class also lands on the bell's wrapper — only the link is a pill */
+.navBell.navItemActive {
+  background: none !important;
+  border-color: transparent !important;
+  box-shadow: none;
+}
+
 .navLabel {
   flex: none;
 }
