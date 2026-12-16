@@ -1,19 +1,25 @@
-import { NotificationBell } from "./NotificationBell";
+import Link from "next/link";
+import { AppNav } from "./AppNav";
+import { BrandMark } from "./BrandMark";
 import styles from "./AppShell.module.css";
 
-// TODO(Sprint 1+): real nav (dashboard, week view, setlists, profile) once
-// church-group + role data is wired up — notifications is now wired up
-// (#73).
+// Each screen renders its own <main> landmark, so the shell's content slot
+// is a plain container (nesting <main> inside <main> is invalid).
 export function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <div className={styles.shell}>
       <aside className={styles.sidebar}>
-        <div className={styles.sidebarHeader}>Graceful</div>
-        <nav className={styles.nav}>
-          <NotificationBell />
-        </nav>
+        <Link href="/dashboard" className={styles.brand}>
+          <BrandMark size={30} />
+          <span className={styles.brandName}>Graceful</span>
+        </Link>
+        <AppNav />
+        <div className={styles.sidebarFooter}>
+          <span className={styles.footerDot} aria-hidden="true" />
+          Worship team planning
+        </div>
       </aside>
-      <main className={styles.content}>{children}</main>
+      <div className={styles.content}>{children}</div>
     </div>
   );
 }
