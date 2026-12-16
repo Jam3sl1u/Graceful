@@ -17,7 +17,7 @@
   border-radius: 32px;
   background:
     radial-gradient(520px 320px at 50% 110%, rgba(255, 201, 51, 0.6), transparent 70%),
-    linear-gradient(170deg, #fff, var(--blue-50));
+    linear-gradient(170deg, var(--bg-elev), var(--blue-50));
   box-shadow: var(--shadow-lg);
   overflow: hidden;
 }

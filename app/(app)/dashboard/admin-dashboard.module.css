@@ -74,7 +74,7 @@
 .list > li:first-child .card {
   background:
     radial-gradient(420px 220px at 100% 0%, rgba(255, 201, 51, 0.35), transparent 70%),
-    linear-gradient(135deg, #fff, var(--blue-50));
+    linear-gradient(135deg, var(--bg-elev), var(--blue-50));
 }
 
 .list > li:first-child .weekTitle {

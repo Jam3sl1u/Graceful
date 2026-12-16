@@ -164,7 +164,7 @@
 
 .rosterSlot:nth-child(3n + 2) .avatar {
   background: var(--accent-soft);
-  color: var(--accent-fg);
+  color: var(--accent-soft-fg);
 }
 
 .rosterSlot:nth-child(3n + 3) .avatar {

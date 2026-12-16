@@ -18,9 +18,9 @@
   gap: 1.75rem;
   padding: 0.5rem 0.5rem 0.5rem 0.9rem;
   border-radius: 22px;
-  background: rgba(255, 255, 255, 0.75);
+  background: var(--glass);
   backdrop-filter: saturate(180%) blur(18px);
-  box-shadow: var(--shadow), 0 0 0 1px rgba(255, 255, 255, 0.9) inset;
+  box-shadow: var(--shadow), 0 0 0 1px var(--glass-edge) inset;
 }
 
 .logo {
@@ -69,12 +69,12 @@
 }
 
 .signIn:hover {
-  background: rgba(20, 26, 46, 0.05);
+  background: var(--bg-sunken);
 }
 
 .getStarted {
   background: var(--fg);
-  color: #fff;
+  color: var(--bg);
 }
 
 .getStarted:hover {

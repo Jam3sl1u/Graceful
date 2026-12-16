@@ -20,6 +20,12 @@
   padding: 1.25rem 2.5rem 0;
 }
 
+.topActions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
 .brand {
   display: inline-flex;
   align-items: center;
@@ -63,9 +69,9 @@
   gap: 0.3rem;
   padding: 0.45rem;
   border-radius: 26px;
-  background: rgba(255, 255, 255, 0.78);
+  background: var(--glass);
   backdrop-filter: saturate(180%) blur(20px);
-  box-shadow: var(--shadow-lg), 0 0 0 1px rgba(255, 255, 255, 0.9) inset;
+  box-shadow: var(--shadow-lg), 0 0 0 1px var(--glass-edge) inset;
 }
 
 .navGroup {
@@ -95,7 +101,7 @@
 .navItem:hover,
 .navBell > a:hover {
   color: var(--fg) !important;
-  background: rgba(20, 26, 46, 0.05);
+  background: var(--bg-sunken);
   transform: translateY(-3px);
 }
 
@@ -106,7 +112,7 @@
 
 .navItem.navItemActive,
 .navBell.navItemActive > a {
-  background: #fff;
+  background: var(--bg-elev);
   box-shadow: var(--shadow);
 }
 

@@ -30,6 +30,9 @@
   --fg-subtle: #959cb5;
   --border: #e6e9f2;
   --border-strong: #d7dcea;
+  --bg-hover: #eef1f8;
+  --glass: rgba(255, 255, 255, 0.78);
+  --glass-edge: rgba(255, 255, 255, 0.9);
 
   --primary: var(--blue-600);
   --primary-hover: var(--blue-700);
@@ -39,6 +42,7 @@
   --accent: var(--yellow-400);
   --accent-fg: #3b2a00;
   --accent-soft: var(--yellow-100);
+  --accent-soft-fg: #6b4a00;
 
   --success: #14845d;
   --success-soft: #def7ec;
@@ -85,6 +89,121 @@
   --color-accent: var(--primary);
 }
 
+/* ---- Night: chosen explicitly, or "system" on a dark OS --------------- */
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --blue-50: rgba(91, 133, 255, 0.12);
+  --blue-100: rgba(91, 133, 255, 0.2);
+  --blue-200: rgba(91, 133, 255, 0.36);
+  --blue-400: #86a5ff;
+  --blue-500: #6b90ff;
+  --blue-600: #4a78ff;
+  --blue-700: #a9c0ff;
+  --blue-900: #0a1230;
+  --yellow-50: rgba(255, 201, 51, 0.06);
+  --yellow-100: rgba(255, 201, 51, 0.15);
+  --yellow-700: #ffd76b;
+
+  --bg: #0b0f1c;
+  --bg-elev: #141a2c;
+  --bg-sunken: #1a2136;
+  --bg-hover: #212a42;
+  --fg: #eef1fa;
+  --fg-muted: #a7afca;
+  --fg-subtle: #6c7596;
+  --border: #232b44;
+  --border-strong: #303a58;
+
+  --primary: #4a78ff;
+  --primary-hover: #6b90ff;
+  --primary-soft: rgba(91, 133, 255, 0.16);
+  --primary-soft-fg: #aec4ff;
+  --accent-fg: #2b1f00;
+  --accent-soft: rgba(255, 201, 51, 0.15);
+  --accent-soft-fg: #ffd76b;
+
+  --success: #57d6a1;
+  --success-soft: rgba(87, 214, 161, 0.14);
+  --warning: #ffd76b;
+  --warning-soft: rgba(255, 201, 51, 0.14);
+  --danger: #ff7a8f;
+  --danger-soft: rgba(255, 122, 143, 0.14);
+  --neutral-soft: rgba(255, 255, 255, 0.06);
+  --neutral-fg: #b6bdd6;
+
+  --card-border: 1px solid rgba(255, 255, 255, 0.05);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow:
+    0 1px 2px rgba(0, 0, 0, 0.35),
+    0 12px 32px -14px rgba(0, 0, 0, 0.7);
+  --shadow-lg:
+    0 2px 6px rgba(0, 0, 0, 0.4),
+    0 40px 80px -24px rgba(0, 0, 0, 0.85);
+  --ring: 0 0 0 4px rgba(91, 133, 255, 0.35);
+  --glass: rgba(20, 26, 44, 0.78);
+  --glass-edge: rgba(255, 255, 255, 0.06);
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --blue-50: rgba(91, 133, 255, 0.12);
+    --blue-100: rgba(91, 133, 255, 0.2);
+    --blue-200: rgba(91, 133, 255, 0.36);
+    --blue-400: #86a5ff;
+    --blue-500: #6b90ff;
+    --blue-600: #4a78ff;
+    --blue-700: #a9c0ff;
+    --blue-900: #0a1230;
+    --yellow-50: rgba(255, 201, 51, 0.06);
+    --yellow-100: rgba(255, 201, 51, 0.15);
+    --yellow-700: #ffd76b;
+
+    --bg: #0b0f1c;
+    --bg-elev: #141a2c;
+    --bg-sunken: #1a2136;
+    --bg-hover: #212a42;
+    --fg: #eef1fa;
+    --fg-muted: #a7afca;
+    --fg-subtle: #6c7596;
+    --border: #232b44;
+    --border-strong: #303a58;
+
+    --primary: #4a78ff;
+    --primary-hover: #6b90ff;
+    --primary-soft: rgba(91, 133, 255, 0.16);
+    --primary-soft-fg: #aec4ff;
+    --accent-fg: #2b1f00;
+    --accent-soft: rgba(255, 201, 51, 0.15);
+    --accent-soft-fg: #ffd76b;
+
+    --success: #57d6a1;
+    --success-soft: rgba(87, 214, 161, 0.14);
+    --warning: #ffd76b;
+    --warning-soft: rgba(255, 201, 51, 0.14);
+    --danger: #ff7a8f;
+    --danger-soft: rgba(255, 122, 143, 0.14);
+    --neutral-soft: rgba(255, 255, 255, 0.06);
+    --neutral-fg: #b6bdd6;
+
+    --card-border: 1px solid rgba(255, 255, 255, 0.05);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --shadow:
+      0 1px 2px rgba(0, 0, 0, 0.35),
+      0 12px 32px -14px rgba(0, 0, 0, 0.7);
+    --shadow-lg:
+      0 2px 6px rgba(0, 0, 0, 0.4),
+      0 40px 80px -24px rgba(0, 0, 0, 0.85);
+    --ring: 0 0 0 4px rgba(91, 133, 255, 0.35);
+    --glass: rgba(20, 26, 44, 0.78);
+    --glass-edge: rgba(255, 255, 255, 0.06);
+  --glass-edge: rgba(255, 255, 255, 0.06);
+  }
+}
+
 *,
 *::before,
 *::after {
@@ -100,6 +219,7 @@ body {
   padding: 0;
   margin: 0;
   background: var(--bg);
+  transition: background-color 0.3s var(--ease);
   color: var(--fg);
   font-family: var(--font-sans);
   font-size: 15px;
@@ -179,14 +299,14 @@ textarea::placeholder {
 input:hover:not(:disabled),
 select:hover:not(:disabled),
 textarea:hover:not(:disabled) {
-  background: #eef1f8;
+  background: var(--bg-hover);
 }
 
 input:focus,
 select:focus,
 textarea:focus {
   outline: none;
-  background: #fff;
+  background: var(--bg-elev);
   border-color: var(--blue-400);
   box-shadow: var(--ring);
 }

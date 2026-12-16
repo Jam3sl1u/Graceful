@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { ClerkProvider } from "@clerk/nextjs";
 import { Geist, Outfit } from "next/font/google";
+import { cookies } from "next/headers";
+import { THEME_COOKIE, parseThemePref, themeAttribute } from "@/lib/theme";
 import "./globals.css";
 
 // Self-hosted by next/font at build time — no runtime request to Google, so
@@ -25,7 +27,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#eef1f7",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#eef1f7" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0f1c" },
+  ],
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -42,10 +47,14 @@ export const viewport: Viewport = {
 // parent forces dynamic.
 export const dynamic = "force-dynamic";
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  // The theme is applied on the server from a cookie, so the first paint is
+  // already right (no flash, and no inline script needed under the CSP).
+  const theme = themeAttribute(parseThemePref((await cookies()).get(THEME_COOKIE)?.value));
+
   return (
     <ClerkProvider>
-      <html lang="en" className={`${geist.variable} ${outfit.variable}`}>
+      <html lang="en" data-theme={theme} className={`${geist.variable} ${outfit.variable}`}>
         <body>{children}</body>
       </html>
     </ClerkProvider>

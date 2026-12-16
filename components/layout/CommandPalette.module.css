@@ -54,7 +54,7 @@
   translate: -50% 0;
   overflow: hidden;
   border-radius: 24px;
-  background: rgba(255, 255, 255, 0.96);
+  background: var(--glass);
   box-shadow: var(--shadow-lg), 0 0 0 1px var(--border);
   animation: rise 0.25s var(--ease);
 }
@@ -128,7 +128,7 @@
 }
 
 .item[data-selected="true"] .itemIcon {
-  background: #fff;
+  background: var(--bg-elev);
   color: var(--primary);
 }
 
