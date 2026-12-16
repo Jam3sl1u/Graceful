@@ -1,71 +1,157 @@
 .container {
-  max-width: 640px;
+  max-width: var(--page-max);
   margin: 0 auto;
-  padding: 1.5rem 1rem 6rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
+  padding: 2.25rem 2.5rem 6rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  align-items: start;
 }
 
+.container > p {
+  grid-column: 1 / -1;
+}
+
+/* ---- Hero header ---------------------------------------------------- */
+
 .header {
-  margin-bottom: 0;
+  grid-column: 1 / -1;
+  position: relative;
+  overflow: hidden;
+  padding: 2rem 2rem 1.75rem;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, var(--blue-600), var(--blue-900));
+  color: #fff;
+  box-shadow: var(--shadow-lg);
+}
+
+/* the rising sun */
+.header::before {
+  content: "";
+  position: absolute;
+  top: -60px;
+  right: -40px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--yellow-300) 0 55%, var(--yellow-400) 56% 60%, transparent 61%);
+  box-shadow: 0 0 120px 30px rgba(255, 207, 51, 0.35);
+  opacity: 0.95;
+  pointer-events: none;
+}
+
+.header > * {
+  position: relative;
+  z-index: 1;
+}
+
+.header::after {
+  content: "";
+  position: absolute;
+  inset: auto -10% -40px -10%;
+  height: 90px;
+  background: repeating-radial-gradient(ellipse at 50% 100%, rgba(255, 255, 255, 0.14) 0 2px, transparent 2px 14px);
+  pointer-events: none;
 }
 
 .header h1 {
+  color: #fff;
   margin: 0;
+  font-size: clamp(1.8rem, 1.3rem + 2vw, 2.6rem);
 }
 
 .date {
-  margin: 0.25rem 0 0.75rem;
-  color: var(--color-fg);
+  margin: 0.3rem 0 1rem;
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 550;
 }
 
 .badges {
   display: flex;
-  gap: 0.5rem;
   flex-wrap: wrap;
+  gap: 0.5rem;
 }
+
+/* ---- Cards ------------------------------------------------------------ */
 
 .card {
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
-  padding: 1.25rem;
+  background: var(--bg-elev);
+  backdrop-filter: var(--glass-blur);
+  border: var(--card-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: 1.4rem 1.5rem;
 }
 
-.card h2 {
-  margin-top: 0;
+.card > h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
 }
 
-.error {
-  color: #b42318;
-  margin: 0 0 1rem;
+.card > h2::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 3px;
+  background: var(--accent);
+}
+
+.card > p {
+  margin: 0;
 }
 
 .songList {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
+  counter-reset: song;
 }
 
 .songList li {
+  counter-increment: song;
   display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  border-bottom: 1px solid var(--color-border);
-  padding-bottom: 0.5rem;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.songList li:last-child {
+  border-bottom: 0;
+}
+
+.songList li::before {
+  content: counter(song, decimal-leading-zero);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.8rem;
+  color: var(--fg-subtle);
+  width: 1.6rem;
 }
 
 .songTitle {
+  flex: 1;
   font-weight: 600;
+  color: var(--fg);
 }
 
 .songKey {
-  color: var(--color-fg);
-  opacity: 0.7;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 30px;
+  padding: 0 0.5rem;
+  border-radius: 8px;
+  background: var(--primary-soft);
+  color: var(--primary-soft-fg);
+  font-weight: 800;
+  font-size: 0.85rem;
 }
+
+/* ---- Events ------------------------------------------------------------ */
 
 .eventList {
   list-style: none;
@@ -77,27 +163,43 @@
 }
 
 .eventRow {
-  width: 100%;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.25rem;
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
-  padding: 0.75rem 1rem;
-  background: none;
-  cursor: pointer;
+  gap: 0.15rem;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.75rem 0.9rem 0.75rem 1.1rem;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--bg-elev);
+  backdrop-filter: var(--glass-blur);
+  font: inherit;
   text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.15s var(--ease),
+    box-shadow 0.15s var(--ease),
+    transform 0.15s var(--ease);
+}
+
+.eventRow:hover {
+  box-shadow: var(--shadow);
+  transform: translateX(2px);
 }
 
 .eventName {
-  font-weight: 600;
+  font-weight: 650;
+  color: var(--fg);
 }
 
 .eventTime {
-  font-size: 0.85rem;
-  opacity: 0.7;
+  font-size: 0.82rem;
+  color: var(--fg-muted);
 }
+
+/* ---- Team -------------------------------------------------------------- */
 
 .teamList {
   list-style: none;
@@ -105,47 +207,57 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.5rem;
 }
 
 .teamMember {
-  display: flex;
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: 0.75rem;
   align-items: center;
-  gap: 0.75rem;
 }
 
 .avatar {
+  grid-row: 1 / 3;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
-  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
-  background: #e5e7eb;
-  color: #374151;
-  font-weight: 600;
+  background: var(--primary-soft);
+  color: var(--primary-soft-fg);
+  font-family: var(--font-display);
+  font-weight: 750;
+  font-size: 0.8rem;
+}
+
+.teamMember:nth-child(2n) .avatar {
+  background: var(--accent-soft);
+  color: var(--accent-fg);
 }
 
 .memberName {
-  font-weight: 600;
+  font-weight: 650;
+  font-size: 0.92rem;
+  color: var(--fg);
 }
 
 .memberInstruments {
-  opacity: 0.7;
-  margin-left: auto;
+  font-size: 0.8rem;
+  color: var(--fg-muted);
 }
 
-.documentGroup {
-  margin-bottom: 1rem;
-}
+/* ---- Documents --------------------------------------------------------- */
 
-.documentGroup:last-child {
-  margin-bottom: 0;
+.documentGroup + .documentGroup {
+  margin-top: 1rem;
 }
 
 .documentGroup h3 {
-  margin: 0 0 0.5rem;
+  font-size: 0.85rem;
+  color: var(--fg-muted);
 }
 
 .fileList {
@@ -154,59 +266,127 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: 0.35rem;
 }
 
-.chatButton {
-  position: fixed;
-  bottom: 1.5rem;
-  right: 1.5rem;
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  border: none;
-  background: var(--color-border);
-  font-size: 1.5rem;
+.fileList a {
   display: flex;
   align-items: center;
-  justify-content: center;
-  cursor: not-allowed;
-  opacity: 0.6;
+  gap: 0.6rem;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-sunken);
+  font-size: 0.875rem;
+  font-weight: 550;
+  color: var(--fg);
+  transition: background 0.15s var(--ease);
 }
+
+.fileList a::before {
+  content: "PDF";
+  font-size: 0.6rem;
+  font-weight: 800;
+  padding: 0.2rem 0.35rem;
+  border-radius: 4px;
+  background: var(--primary);
+  color: #fff;
+}
+
+.fileList a:hover {
+  background: var(--primary-soft);
+}
+
+/* ---- Event detail sheet ------------------------------------------------ */
 
 .detailOverlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.4);
+  z-index: 50;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: center;
-  z-index: 10;
+  padding: 1rem;
+  background: rgba(11, 27, 74, 0.35);
+  backdrop-filter: blur(6px);
 }
 
 .detail {
   position: relative;
-  background: var(--color-bg);
-  border-radius: 12px 12px 0 0;
-  padding: 1.5rem;
-  width: 100%;
-  max-width: 640px;
-  max-height: 80vh;
-  overflow-y: auto;
+  width: min(440px, 100%);
+  padding: 1.75rem;
+  border-radius: var(--radius-lg);
+  background: var(--bg-solid);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--shadow-lg);
+  border-top: 5px solid var(--accent);
+}
+
+.detail a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--primary);
+  color: var(--primary-fg);
+  font-weight: 600;
 }
 
 .detailClose {
   position: absolute;
   top: 0.75rem;
   right: 0.75rem;
-  border: none;
-  background: none;
-  font-size: 1.5rem;
-  line-height: 1;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--bg-sunken);
+  font-size: 1.3rem;
   cursor: pointer;
 }
 
 .detailType {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--accent-fg) !important;
+  font-size: 0.75rem;
+  font-weight: 700;
   text-transform: capitalize;
-  opacity: 0.7;
+}
+
+.chatButton {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 30;
+  width: 56px;
+  height: 56px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--primary);
+  font-size: 1.4rem;
+  box-shadow: var(--shadow-lg);
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+@media (max-width: 899px) {
+  .chatButton {
+    bottom: calc(96px + env(safe-area-inset-bottom));
+    right: 1rem;
+  }
+}
+
+@media (max-width: 760px) {
+  .container {
+    grid-template-columns: 1fr;
+    padding: 1.25rem 1rem 6rem;
+  }
+
+  .header {
+    padding: 1.5rem 1.25rem;
+  }
 }
